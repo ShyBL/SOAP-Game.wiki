@@ -21,3 +21,12 @@ SOAP event/channel or direct system call
 Listening system updates state
     ↓
 Scene, UI, data, or save state changes
+
+## System Responsibilities
+
+* Managers coordinate global application behavior.
+* Controllers translate input and scene events into actions.
+* ScriptableObjects store reusable definitions and shared values.
+* SOAP channels distribute notifications without direct controller dependencies.
+* Save systems persist serializable runtime state.
+* Scene-loading systems control transitions and Addressables assets.
