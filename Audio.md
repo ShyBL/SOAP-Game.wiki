@@ -1,27 +1,43 @@
 # Audio
 
-## Location
+## AudioManager
 
-- `Assets/Game/Scripts/Audio/`
-- `Assets/Game/Scripts/ArisiaAudioMixer.mixer`
-- Audio project settings
-- Audio assets under `Assets/Game/Art/` or other asset folders
+`AudioManager`:
 
-## Responsibilities
+- Is persistent
+- Has `DefaultExecutionOrder(-99)`
+- Creates an `AudioSource` for every `Sound`
+- Routes sources to mixer groups
+- Prevents duplicate playback
+- Stops unrelated scene sounds
+- Responds to scene-load events
 
-The audio layer controls:
+## Sound Data
 
-- Master, music, effects, and voice buses
-- Sound playback
-- Mixer parameters
-- Volume settings
-- Audio event responses
-- Scene-specific audio state
+`Sound` is a serializable data class containing:
+
+- Name
+- Audio clip
+- Mixer group
+- Volume
+- Pitch
+- Loop setting
+- Runtime `AudioSource`
+
+## Scene Sound Behavior
+
+Scene loading is mapped to named sounds:
+
+- Loading scene: `Menu`
+- `Shy` scene: `Background`
+
+When another scene sound is playing, `AudioManager` stops it unless it matches the target sound.
 
 ## Mixer
 
-`ArisiaAudioMixer.mixer` is the project’s named Unity audio mixer. Exposed mixer parameters should correspond to controlled settings fields.
+The mixer exposes:
 
-## Settings Integration
+- `MasterVolume`
+- `BackgroundVolume`
 
-`SettingsManager.cs` should update mixer parameters or audio listener settings through serialized mixer and volume references.
+Volume values are normalized from `1–100` to decibels.
