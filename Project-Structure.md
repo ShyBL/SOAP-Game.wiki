@@ -1,17 +1,5 @@
 # Project Structure
 
-## Repository Root
-
-| Path | Purpose |
-|---|---|
-| `Assets/` | Scenes, scripts, prefabs, art, audio, UI, and game configuration |
-| `Packages/` | Unity Package Manager manifest and resolved package versions |
-| `ProjectSettings/` | Unity editor, rendering, input, physics, and build settings |
-| `.plastic/` | Unity Plastic SCM metadata |
-| `.gitattributes` | Git line-ending and repository file attributes |
-| `.vsconfig` | Visual Studio component configuration |
-| `ignore.conf` | Repository-specific ignore configuration |
-
 ## Gameplay Structure
 
 - `Assets/Game/Scripts/` — primary gameplay scripts
