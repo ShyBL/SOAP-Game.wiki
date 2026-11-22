@@ -17,14 +17,6 @@ Prefabs and reusable scene objects include:
 - `Assets/Game/Prefabs/`
 - NPC, combat, inventory, UI, and world prefabs under `Assets/`
 
-## Addressables
-
-The project includes Unity Addressables. Addressable configuration is located in:
-
-- `Assets/AddressableAssetsData/`
-- `Assets/Game/` and package assets with Addressable references
-- `ProjectSettings/AddressableAssetSettings.asset`, if present
-
 ## Asset Organization
 
 Unity assets are grouped by purpose:
