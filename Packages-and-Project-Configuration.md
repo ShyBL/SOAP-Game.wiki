@@ -38,9 +38,73 @@ The project uses the Universal Render Pipeline.
 
 Related assets include:
 
-* ```Assets/Settings/
-* Assets/UniversalRenderPipelineGlobalSettings.asset
-* ProjectSettings/GraphicsSettings.asset
-* ProjectSettings/ShaderGraphSettings.asset
-* ProjectSettings/QualitySettings.asset
-* ```
+* `Assets/Settings/`
+* `Assets/UniversalRenderPipelineGlobalSettings.asset`
+* `ProjectSettings/GraphicsSettings.asset`
+* `ProjectSettings/ShaderGraphSettings.asset`
+* `ProjectSettings/QualitySettings.asset`
+
+## Input
+
+Player and UI input actions are configured in `Assets/InputSystem_Actions.inputactions`.
+
+Scripts that read input include:
+
+- `PlayerInteractionController`
+- `InventoryPanelController`
+
+`PlayerInteractionController` subscribes to an `InputActionReference` for the Interact action.
+
+`InventoryPanelController` subscribes to an `InputActionReference` for opening or closing the inventory.
+
+When editing input bindings, update both the Input Actions asset and any serialized `InputActionReference` fields in scene components.
+
+## Addressables
+
+Unity Addressables is enabled through `Packages/manifest.json`.
+
+Addressable configuration is stored under `Assets/AddressableAssetsData/`.
+
+`SceneGroupManager` supports Addressable scene handles alongside regular additive scenes.
+
+## AI and Navigation
+
+Unity AI Navigation `1.1.7` provides:
+
+- `NavMeshAgent`
+- NavMesh sampling
+- Navigation areas
+- Agent movement and stopping distances
+
+NPC movement strategies require a valid NavMesh and an assigned `PointArea`.
+
+## Cinemachine
+
+Cinemachine `2.10.3` provides virtual camera priority blending.
+
+`NpcInteractionCamera` changes the NPC virtual camera priority between:
+
+- `defaultPriority`
+- `activePriority`
+
+Cinemachine handles the camera blend.
+
+## TextMeshPro
+
+TextMeshPro `3.0.7` is used throughout the game UI.
+
+It is used by:
+
+- Inventory slot counts
+- Item tooltips
+- Quest offer and turn-in panels
+- Quest journal entries
+- Objective trackers
+- Settings labels
+- Loading and HUD text
+
+## Project Version Control
+
+Plastic SCM metadata is present in `.plastic/`.
+
+Changes to Unity assets should preserve `.meta` files so Unity GUID references remain intact.
