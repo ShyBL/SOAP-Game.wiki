@@ -39,3 +39,33 @@ Interact() executes
     ↓
 System state or channel event changes
 ```
+
+## Quest Events
+
+```text
+Trigger component raises EventId
+    ↓
+GameChannel receives string event
+    ↓
+QuestManager dispatches to quest bindings
+    ↓
+Current ordered objective advances
+    ↓
+QuestObjectiveUpdated is raised
+    ↓
+Quest completion or UI refresh occurs
+```
+
+## Inventory Updates
+
+```text
+Pickup, loot, or UI operation
+    ↓
+InventorySO or EquipmentSO mutates
+    ↓
+Changed event fires
+    ↓
+Inventory UI refreshes
+    ↓
+SaveSystem persists JSON state
+```
