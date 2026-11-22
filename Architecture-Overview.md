@@ -29,4 +29,3 @@ The repository separates code from authored data:
 - Audio
 - Settings
 - Scene loading
-- Addressable asset management
