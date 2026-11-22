@@ -1,24 +1,15 @@
 # Runtime Flow
 
-## Scene Startup
-
-1. Unity loads the configured entry scene.
-2. Scene objects instantiate their serialized components.
-3. ScriptableObject and SOAP assets become available through Unity references.
-4. Managers initialize and establish their runtime state.
-5. Scene systems register listeners or perform initial setup.
-6. Player input and system events begin interacting.
-
-## Typical System Sequence
+## Typical Systems Sequence
 
 ```text
-Player input
+Player Input
     ↓
-Interaction or gameplay controller
+Interaction or Gameplay Controller
     ↓
-SOAP event/channel or direct system call
+SOAP event/channel
     ↓
-Listening system updates state
+Listening system updates state on variables
     ↓
 Scene, UI, data, or save state changes
 ```
@@ -27,7 +18,6 @@ Scene, UI, data, or save state changes
 
 * Managers coordinate global application behavior.
 * Controllers translate input and scene events into actions.
-* ScriptableObjects store reusable definitions and shared values.
+* Scriptable Objects store reusable definitions and shared values.
 * SOAP channels distribute notifications without direct controller dependencies.
 * Save systems persist serializable runtime state.
-* Scene-loading systems control transitions and Addressables assets.
