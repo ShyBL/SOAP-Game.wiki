@@ -6,7 +6,6 @@ Unity scenes are stored primarily in:
 
 - `Assets/Scenes/`
 - `Assets/my arisia.unity`
-- Other scene assets referenced in project settings or Addressables
 
 The scene entry list is configured in `ProjectSettings/EditorBuildSettings.asset`.
 
