@@ -1,30 +1,55 @@
 # Player and Interaction
 
-## Primary Components
+## Primary Classes
 
-- `Assets/Game/Scripts/GameManager.cs`
-- `Assets/Game/Scripts/PlayerInteractionController.cs`
-- `Assets/Game/Scripts/IInteractable.cs`
-- `Assets/Player.prefab`
-- `Assets/InputSystem_Actions.inputactions`
+- `IInteractable`
+- `PlayerInteractionController`
+- `InteractableZone`
+- `QuestGiverZone`
 
-## Game Manager
+## IInteractable Contract
 
-`GameManager.cs` is a central gameplay entry point. It is attached as a MonoBehaviour and should coordinate only game-wide behavior.
+Every interactable implements:
+
+- `CanInteract(GameObject)`
+- `Interact(GameObject)`
+- `InteractionPrompt`
+
+## Range Registration
+
+A zone derived from `InteractableZone` registers itself with `PlayerInteractionController` in `OnRangeEnter`.
+
+It unregisters in `OnRangeExit`.
+
+Only one interactable is tracked at a time.
+
+`HasValidInteractable()` also removes inactive or destroyed components.
 
 ## Input
 
-The project uses Unity’s Input System. Input actions are authored in `Assets/InputSystem_Actions.inputactions` and connected to scripts or serialized input references.
+`PlayerInteractionController` listens to an `InputActionReference` named in the Inspector.
 
-## Interaction
+When the action is performed:
 
-`IInteractable.cs` defines the interaction contract used by player-facing interactive objects.
+1. The current interactable is validated.
+2. `CanInteract()` is checked.
+3. `Interact(gameObject)` is invoked.
 
-`PlayerInteractionController.cs` checks for interaction targets and invokes the appropriate interface behavior.
+## Implementing an Interactable
 
-## Adding an Interactable
+1. Inherit `InteractableZone`.
+2. Implement `CanInteract`.
+3. Implement `Interact`.
+4. Implement `InteractionPrompt`.
+5. Attach a trigger collider.
+6. Assign the interaction range and references.
+7. Optionally support persistent save state.
 
-1. Create or select a prefab. 
-2. Create a script; it must inherit from and implement `IInteractable`
-3. Expose interaction prompts or UI through serialized fields.
-4. Register or detect the object through the interaction controller.
+Examples include:
+
+- Survivor rescue
+- Quest offering
+- Quest turn-in
+- Quest item pickup
+- Item pickup
+- Portal interaction
