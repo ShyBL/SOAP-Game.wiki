@@ -1,27 +1,57 @@
 # Project Structure
 
-## Gameplay Structure
+## Repository Root
 
-- `Assets/Game/Scripts/` — primary gameplay scripts
-- `Assets/Game/Scripts/Combat/` — combat behavior
-- `Assets/Game/Scripts/Inventory/` — inventory behavior
-- `Assets/Game/Scripts/Map/` — map behavior
-- `Assets/Game/Scripts/Quest/` — quest behavior
-- `Assets/Game/Scripts/Save/` — save behavior
-- `Assets/Game/Scripts/SceneLoading/` — scene transitions
-- `Assets/Game/Scripts/Audio/` — audio behavior
-- `Assets/Game/SO/` — authored game data
+| Path | Purpose |
+|---|---|
+| `Assets/` | Project assets, scripts, scenes, and prefabs |
+| `Packages/` | Unity package manifest and package lock |
+| `ProjectSettings/` | Unity editor, graphics, physics, input, and build settings |
+| `.plastic/` | Plastic SCM metadata |
+| `.gitattributes` | Git attributes |
+| `.vsconfig` | Visual Studio configuration |
+| `ignore.conf` | Repository ignore configuration |
 
-## SOAP Structure
+## Gameplay Scripts
 
-`Assets/SOAP/` contains reusable state, event, collision, save, text, and variable utilities.
+`Assets/Game/Scripts/` contains the primary game systems:
 
-Key areas include:
+- `Audio/`
+- `Combat/`
+- `Inventory/`
+- `Map/`
+- `Quest/`
+- `Save/`
+- `SceneLoading/`
+- `Editor/`
+- `GameManager.cs`
+- `IInteractable.cs`
+- `PlayerInteractionController.cs`
+- `SettingsManager.cs`
 
-- `Events/` — event assets and channel behavior
-- `Global Variables/` — shared runtime variables
-- `Saved Variables/` — variables intended to participate in saving
-- `Quest/` — SOAP quest assets
-- `Utility/` — framework support utilities
-- `Editor/` — custom Unity editor integration
+## SOAP Framework
+
+`Assets/SOAP/` contains reusable framework code:
+
+- `Events/` — channels, topics, responders
+- `Global Variables/` — ScriptableObject values and lists
+- `Saved Variables/` — persisted primitive variables
+- `Quest/` — quest runtime and data assets
+- `Utility/` — references and creation attributes
+- `Editor/` — custom inspectors and property drawers
 - `Samples/` — framework examples
+- `CollisionHandler.cs`
+- `FloatChannelRaiser.cs`
+- `FloatCollisionHandler.cs`
+- `SaveSystem.cs`
+
+## Other Important Assets
+
+- `Assets/Game/SO/` — authored game assets
+- `Assets/Player.prefab`
+- `Assets/InputSystem_Actions.inputactions`
+- `Assets/Scenes/`
+- `Assets/AddressableAssetsData/`
+- `Assets/Settings/`
+- `Assets/Game/Prefabs/`
+- `Assets/Game/Art/`
