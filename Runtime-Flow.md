@@ -21,7 +21,7 @@ SOAP event/channel or direct system call
 Listening system updates state
     ↓
 Scene, UI, data, or save state changes
-```text
+```
 
 ## System Responsibilities
 
