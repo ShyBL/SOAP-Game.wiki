@@ -1,30 +1,114 @@
 # Inventory
 
-## Location
+## Core Components
 
-- `Assets/Game/Scripts/Inventory/`
-- Inventory-prefixed assets under `Assets/Game/`
-- Weapon definitions under `Assets/Game/SO/`
+- `ItemDefinitionSO`
+- `MiscItemSO`
+- `ArmorItemSO`
+- `WeaponItemSO`
+- `EquipmentItemSO`
+- `ItemDatabaseSO`
+- `InventorySO`
+- `EquipmentSO`
+- `InventoryOperations`
+- `InventoryPanelController`
+- `ItemPickup`
+- `LootTableSO`
+- `LootDropper`
 
-## Responsibilities
+## Items
 
-The inventory system should define:
+`ItemDefinitionSO` provides:
 
-- Item storage
-- Stack limits
-- Item pickup and removal
-- Equipment or weapon selection
-- UI synchronization
-- Persistence when saving is enabled
-- Interaction with combat and quests
+- Stable `ItemId`
+- Display name
+- Description
+- Icon
+- Maximum stack size
+- World prefab
+- Tooltip lines
 
-## Recommended Ownership
+The item ID is generated when the asset is validated and must not contain `:` or `|`.
 
-Keep item definitions as ScriptableObjects and runtime inventory state as scene or save-owned data.
+Concrete item types include:
 
-For example:
+- `MiscItemSO`
+- `ArmorItemSO`
+- `WeaponItemSO`
 
-- Definition: weapon asset, item asset, rarity metadata
-- Runtime state: owned quantity, equipped item, inventory slot
-- Persistence: stable item identifier and quantity
-- Communication: inventory-changed event
+## Inventory
+
+`InventorySO` owns a fixed array of `ItemStack` values.
+
+It supports:
+
+- Stacking
+- Topping existing stacks
+- Removing items
+- Finding empty slots
+- Counting items
+- Clearing contents
+- JSON save and load
+
+Items are resolved from `ItemDatabaseSO` using stable item IDs.
+
+## Equipment
+
+`EquipmentSO` owns one array entry per equipment slot.
+
+Default slots include:
+
+- Head
+- Amulet
+- Chest
+- Hands
+- Belt
+- Feet
+- Rings
+- Main hand
+- Off hand
+
+Equipment stat totals use `StatModifier.StatId`, such as `armor` or `max_health`.
+
+## Inventory Operations
+
+`InventoryOperations` centralizes all container movement rules.
+
+It supports:
+
+- Inventory-to-inventory stack merges
+- Slot swaps
+- Inventory-to-equipment moves
+- Equipment-to-inventory moves
+- Right-click or double-click quick movement
+- Two-handed weapon off-hand eviction
+- All-or-nothing move validation
+
+## UI
+
+`InventoryPanelController`:
+
+- Binds inventory and equipment slots
+- Watches `Changed` events
+- Toggles the panel
+- Captures or restores the cursor
+- Handles dragging and dropping
+- Handles right-click and double-click actions
+- Displays item tooltips
+
+## Pickups
+
+`ItemPickup` can:
+
+- Fill the inventory on contact
+- Require player interaction
+- Place the remainder back in the world
+- Persist a collected state
+- Raise a quest event ID
+- Spawn a world visual from `WorldPrefab`
+
+## Loot
+
+`LootTableSO` independently rolls each loot entry.
+
+`LootDropper` instantiates pickup prefabs, scatters them, and optionally snaps drops to terrain.
