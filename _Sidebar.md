@@ -20,4 +20,3 @@
 
 ### Development Reference
 - [[Scenes and Assets]]
-- [[Packages and Project Configuration]]
