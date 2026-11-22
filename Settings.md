@@ -1,31 +1,37 @@
 # Settings
 
-## Location
+## SettingsManager
 
-- `Assets/Game/Scripts/SettingsManager.cs`
-- `ProjectSettings/`
-- Unity URP, Audio, Input, Quality, and Graphics settings
+`SettingsManager` owns the Settings panel’s audio controls.
 
-## Responsibilities
+It reads `GameData` and updates:
 
-The settings system manages user preferences such as:
+- Master volume
+- Background volume
+- Slider labels
+- Audio mixer parameters
+- Saved `GameData`
 
-- Volume
-- Graphics or quality level
-- Resolution
-- Fullscreen state
-- Input bindings
-- Accessibility options
+Every volume change calls `SaveManager.Save()`.
 
-## Persistence
+## Data Ownership
 
-Settings that must survive a restart should be saved outside mutable scene state, typically with Unity settings APIs or a dedicated settings file.
+- `GameData` owns the live in-session volume values.
+- `SaveManager` writes and restores those values in `Game.save`.
+- `AudioManager` applies the live values to the mixer.
+- `SettingsManager` is a view/controller for changing the values.
 
-## Runtime Updates
+## Project Settings
 
-Settings should update systems without restarting where possible:
+Other engine settings are stored in `ProjectSettings/`, including:
 
-- Volume updates the audio mixer.
-- Quality updates render settings.
-- Resolution updates the screen configuration.
-- Input updates the Input System bindings.
+- Audio
+- Graphics
+- Input
+- Physics
+- Quality
+- Package management
+- Shader Graph
+- URP
+- XR
+- Version control
