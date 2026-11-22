@@ -1,42 +1,95 @@
 # Data and Event Communication
 
-## ScriptableObject Data
+## Communication Mechanisms
 
-Assets in `Assets/Game/SO/` provide configuration and shared game data. Examples include:
+### Serialized references
 
-- `GameData.asset`
-- `PlayerData.asset`
-- `New Weapon.asset`
-- Quest channel assets
-- Combat assets
-- NPC assets
-- Game channel assets
+Used when one component owns or directly depends on another component or asset.
 
-ScriptableObject assets should be treated as Unity-authored configuration. Shared mutable ScriptableObjects can preserve runtime state, but persistence and reset behavior must be handled explicitly.
+Examples:
 
-## SOAP Events and Channels
+- `ItemPickup` references `InventorySO`
+- `EquipmentWeaponBridge` references `EquipmentSO`
+- `QuestManager` references `QuestDefinitionSO` assets
+- `SceneLoader` references scene groups
 
-The `Assets/SOAP/` framework provides event channels and variable types. Examples include:
+### UnityEvents
 
-- `CollisionHandler.cs`
-- `FloatCollisionHandler.cs`
-- `FloatChannelRaiser.cs`
-- `FloatChannelRaiserRegen.cs`
-- `SetTextFromFloat.cs`
-- `SaveSystem.cs`
+Used for Inspector-wired actions:
 
-## Communication Patterns
+- Pickup collected
+- Reward granted
+- Quest objective trigger entered
+- Volume slider changed
+- Panel opened or closed
 
-### Direct references
+### SOAP channels
 
-A component references another object or interface. This is simple and appropriate for tightly coupled behavior.
+`GameChannel` is a ScriptableObject that distributes runtime events.
 
-### Events
+A channel supports two event types:
 
-A component raises a channel event. Other components respond without needing direct references.
+- `GameTopic` enum events
+- Free-form string event IDs
 
-### Variable bindings
+## Structural Topic Events
 
-A UI or gameplay component reads or subscribes to a shared variable. This is useful for health, scores, quest state, and other observed values.
+`GameTopic` contains framework-level lifecycle events such as:
 
-Prefer event communication when systems should remain independent.
+- `QuestObjectiveUpdated`
+- `QuestCompleted`
+- `QuestOffered`
+- `QuestAccepted`
+- `QuestDeclined`
+- `QuestTurnedIn`
+- `PlayerStamina`
+- `EnemyHealth`
+
+These events are raised regardless of the specific quest or content instance.
+
+## Content Events
+
+Trigger scripts raise string IDs such as:
+
+- `survivor_rescued`
+- `enemy_killed`
+- `echo_discovered`
+- `heart_collected`
+- `boss_defeated`
+- `portal_sealed`
+
+String IDs should match `QuestObjectiveSO.EventId`.
+
+The `[EventIdField]` drawer provides a dropdown of known objective IDs.
+
+## Responders
+
+Concrete `TopicResponder<T>` subclasses exist for:
+
+- `bool`
+- `float`
+- `int`
+- `string`
+- `QuestDefinitionSO`
+
+A responder can invoke:
+
+- A typed UnityEvent
+- A payload-independent UnityEvent
+
+## Variables
+
+Primitive ScriptableObject variables include:
+
+- `BoolVariable`
+- `FloatVariable`
+- `IntVariable`
+- `StringVariable`
+- `Vector3Variable`
+
+Each stores initial, current, and previous values and may reset on application start or full scene load.
+
+`VariableReference<T>`-style classes allow a field to use either:
+
+- A local serialized value
+- A referenced ScriptableObject variable
