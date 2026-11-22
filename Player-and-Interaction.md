@@ -24,8 +24,7 @@ The project uses Unity’s Input System. Input actions are authored in `Assets/I
 
 ## Adding an Interactable
 
-1. Create or select a prefab.
-2. Implement `IInteractable`.
+1. Create or select a prefab. 
+2. Create a script; it must inherit from and implement `IInteractable`
 3. Expose interaction prompts or UI through serialized fields.
 4. Register or detect the object through the interaction controller.
-5. Test keyboard, gamepad, and mouse behavior as required.
