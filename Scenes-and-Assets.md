@@ -2,30 +2,42 @@
 
 ## Scenes
 
-Unity scenes are stored primarily in:
+Scene assets are stored under `Assets/Scenes/` and include:
 
-- `Assets/Scenes/`
-- `Assets/my arisia.unity`
+- Loading
+- Main menu
+- Game environments
+- User interface scenes
+- Feature and tooling scenes
 
-The scene entry list is configured in `ProjectSettings/EditorBuildSettings.asset`.
+Scene groups control how scenes are loaded additively or through Addressables.
+
+## Addressables
+
+Addressable configuration is located under `Assets/AddressableAssetsData/`.
+
+Scene references are handled with Eflatun Scene References.
 
 ## Prefabs
 
-Prefabs and reusable scene objects include:
+Important prefab areas include:
 
 - `Assets/Player.prefab`
 - `Assets/Game/Prefabs/`
-- NPC, combat, inventory, UI, and world prefabs under `Assets/`
+- `Assets/Game/Quest/`
+- Item and NPC templates
+- Loot pickup prefabs
+- UI prefabs
 
 ## Asset Organization
 
-Unity assets are grouped by purpose:
-
-- `ANIMATION/` — animations
-- `Game/Art/` — game art
-- `Game/Prefabs/` — gameplay prefabs
-- `Game/Scripts/` — gameplay code
-- `Game/SO/` — ScriptableObjects
-- `Settings/` — project and render settings
-- `Scenes/` — Unity scenes
-- Third-party package folders remain isolated
+- `Assets/Game/Art/` — game art
+- `Assets/Game/Prefabs/` — gameplay prefabs
+- `Assets/Game/Scripts/` — gameplay scripts
+- `Assets/Game/SO/` — game ScriptableObjects
+- `Assets/SOAP/` — shared framework assets and scripts
+- `Assets/Scenes/` — Unity scenes
+- `Assets/Settings/` — render settings
+- `Assets/Synty/` — third-party Synty assets
+- `Assets/StarterAssets/` — starter controller assets
+- `Assets/Unity UI Extensions/` — UI extension scripts
