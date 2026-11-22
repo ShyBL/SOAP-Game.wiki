@@ -1,26 +1,60 @@
 # Map and Navigation
 
-## Location
+## Map Components
 
-- `Assets/Game/Scripts/Map/`
-- Unity AI navigation package: `com.unity.ai.navigation`
-- NavMesh project settings
+- `MapMarker`
+- `MapAreaMarker`
+- `NpcMapMarker`
+- `MapMarkerRegistry`
+- `CompassController`
+- `MinimapController`
 
-## Responsibilities
+## Map Marker Registry
 
-Map and navigation code may cover:
+Every `MapMarker` registers itself in `MapMarkerRegistry.OnEnable()` and unregisters in `OnDisable()`.
 
-- Map UI
-- Markers
-- Locations
-- Waypoints
-- Navigation targets
-- AI agents
-- NavMesh settings
-- World-to-map position conversion
+The minimap and compass subscribe to registry changes.
 
-## AI Navigation
+## Point Markers
 
-The project includes Unity AI Navigation 1.1.7. Unity’s navigation assets and scene components control which areas are reachable and how agents move.
+`MapMarker` provides:
 
-When changing map behavior, verify the game scene, NavMesh data, agent dimensions, and map coordinate conversion together.
+- Icon
+- World position
+- Registration behavior
+
+## Area Markers
+
+`MapAreaMarker` represents a region with a world-space radius.
+
+It can be used for survivor districts or other area-based indicators.
+
+## Minimap
+
+`MinimapController`:
+
+- Uses the active terrain bounds
+- Converts world positions to normalized UV coordinates
+- Places the player icon
+- Rotates the player icon
+- Positions point markers
+- Sizes area markers
+
+## Compass
+
+`CompassController`:
+
+- Calculates bearing from player yaw
+- Positions markers using signed angular delta
+- Clips markers outside the field of view
+- Widens area markers according to their angular radius
+
+## NPC Markers
+
+`NpcMapMarker` resolves the NPC through `QuestGiverRegistry`.
+
+It swaps icons according to:
+
+- Offerable quest
+- Pending turn-in
+- Default NPC state
