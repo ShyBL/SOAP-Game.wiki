@@ -1,34 +1,79 @@
 # Saving and Loading
 
-## Location
+## Save Mechanisms
 
-- `Assets/Game/Scripts/Save/`
-- `Assets/SOAP/SaveSystem.cs`
-- `Assets/SOAP/Saved Variables/`
-- Save-prefixed assets and serialized variables
+SOAP-Game uses two independent save mechanisms.
 
-## Responsibilities
+### Game Save
 
-The save system should handle:
+`SaveManager` persists general player and game settings.
 
-- Serializable player state
-- Quest and inventory state
-- Shared variable values
-- Scene state
-- Save-slot selection
-- Load and reset behavior
-- Backward-compatible save updates
+File:
 
-## SOAP Integration
+```text
+<Application.persistentDataPath>/Game.save
+```
 
-`SaveSystem.cs` is a reusable component in the SOAP framework. Shared variables located in `Assets/SOAP/Saved Variables/` are intended to participate in persisted state.
+Persisted fields:
+`currentLevel`
+`masterVolume`
+`backgroundVolume`
 
-## Recommended Save Fields
+## SOAP Keyed Save
+`SaveSystem` persists keyed values.
 
-- Player position and health
-- Inventory and equipment
-- Quest progress
-- World flags
-- Settings, if settings are part of save data
-- Scene or checkpoint identifier
-- Save format or version
+File:
+```text
+<Application.persistentDataPath>/save_data.json
+```
+It contains an array of string keys and string values.
+
+## SOAP Save API
+
+* `Set(key, value)` stages a value in memory.
+* `Flush()` writes staged values to disk.
+* `RequestSave(key, value)` stages a value and immediately flushes.
+* `RequestLoad(key)` retrieves a saved value.
+* `Clear()` deletes the keyed save file.
+
+Use `Set()` followed by one `Flush()` for bulk save operations.
+
+## Saved Variables
+SavedIntVariable and SavedFloatVariable persist primitive values through SOAP `SaveSystem`.
+
+## Inventory and Equipment
+`InventorySO` and `EquipmentSO` serialize runtime state using stable IDs.
+
+Saved inventory entries include:
+
+* Slot index
+* Item ID
+* Stack count
+
+Equipment entries include:
+
+* Slot index
+* Equipment item ID
+
+No save is loaded without a valid `ItemDatabaseSO`.
+
+## Quests
+`QuestManager` stages:
+
+* Quest active state
+* Quest complete state
+* Turned-in state
+* Objective values
+
+Keys include the quest ID and objective ID.
+
+Progress is loaded during `OnEnable`.
+
+## One-Shot World Objects
+Pickup and survivor components use persisted flags such as:
+
+* `pickup_{persistentId}`
+* `rescue_{persistentId}`
+
+Quest rewards use keys derived from the quest ID.
+
