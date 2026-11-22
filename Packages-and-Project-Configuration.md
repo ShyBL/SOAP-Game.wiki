@@ -29,3 +29,18 @@ The project uses:
 ```text
 com.eflatun.scenereference
 https://github.com/starikcetin/Eflatun.SceneReference.git#5.0.0
+```
+This package provides scene references that support regular and Addressable scene states.
+
+## Render Pipeline
+
+The project uses the Universal Render Pipeline.
+
+Related assets include:
+
+* ```Assets/Settings/
+* Assets/UniversalRenderPipelineGlobalSettings.asset
+* ProjectSettings/GraphicsSettings.asset
+* ProjectSettings/ShaderGraphSettings.asset
+* ProjectSettings/QualitySettings.asset
+* ```
