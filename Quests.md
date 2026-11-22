@@ -1,44 +1,111 @@
 # Quests
 
-## Location
+## Core Data
 
-- `Assets/Game/Scripts/Quest/`
-- `Assets/Game/SO/Quest/`
-- `Assets/SOAP/Quest/`
+- `QuestDefinitionSO`
+- `QuestObjectiveSO`
+- `CountUpObjectiveSO`
+- `BoolFlagObjectiveSO`
+- `QuestManager`
+- `NpcQuestGiver`
+- `QuestGiverRegistry`
+- `QuestGiverFactory`
 
-## Responsibilities
+## Quest Assets
 
-Quest assets and scripts coordinate objectives, quest progression, and completion state.
+`QuestDefinitionSO` defines:
 
-A quest implementation should track:
+- Quest identity
+- Description
+- Ordered objectives
+- Active/completed/turned-in state variables
+- Prerequisites
+- XP and gold rewards
+- Additional reward text
+- Reward items
 
-- Quest identifier
-- Current stage
-- Objectives
-- Completion conditions
-- Required items or targets
-- Rewards
-- Save state
-- Triggered events
+## Objective Assets
 
-## Existing Data
+`QuestObjectiveSO` defines:
 
-The repository contains `Quest_MQ001_GameChannel.asset`, indicating that quest state is connected to a game channel.
+- String `EventId`
+- Display label
+- Stable `ObjectiveId`
+- Quest ownership
+- Progress text
+- Save/load behavior
 
-## Data and Runtime Separation
+Concrete objective types are:
 
-A quest asset may describe quest configuration, while runtime state records progress. Avoid overwriting a shared quest definition directly unless that asset is explicitly intended to hold mutable state.
+- `CountUpObjectiveSO`
+- `BoolFlagObjectiveSO`
 
-## Common Flow
+## Ordered Progression
 
-```text
-World event occurs
-    ↓
-Quest objective listener receives event
-    ↓
-Objective progress updates
-    ↓
-Quest completion state changes
-    ↓
-Reward or scene system responds
-```
+Objectives are completed in array order.
+
+`QuestDefinitionSO.CurrentObjective` returns the first incomplete objective.
+
+`QuestManager.Dispatch()` advances only the current objective.
+
+Later objectives are locked until earlier ones complete.
+
+## Quest Runtime
+
+`QuestManager`:
+
+- Runs independently of scene switches
+- Builds string-ID bindings at runtime
+- Subscribes to content event IDs
+- Checks active and incomplete state
+- Routes events to the current objective
+- Raises `QuestObjectiveUpdated`
+- Sets `QuestComplete`
+- Raises `QuestCompleted` with the quest payload
+- Saves quest progress periodically and on acceptance/completion
+
+## Quest Lifecycle Events
+
+| GameTopic | Meaning |
+|---|---|
+| `QuestOffered` | An NPC offered a quest |
+| `QuestAccepted` | The player accepted it |
+| `QuestDeclined` | The player declined it |
+| `QuestObjectiveUpdated` | An objective changed |
+| `QuestCompleted` | All objectives completed |
+| `QuestTurnedIn` | The player handed in the quest |
+
+## Content Events
+
+World triggers raise free-form string event IDs.
+
+Examples include:
+
+- Survivor rescue
+- Enemy defeat
+- Echo discovery
+- Quest item collection
+- Boss defeat
+- Portal sealing
+
+## UI
+
+Quest UI includes:
+
+- `QuestOfferPanel`
+- `QuestOfferUIController`
+- `QuestTurnInPanel`
+- `QuestTurnInUIController`
+- `QuestJournalUI`
+- `QuestJournalEntry`
+- `QuestObjectiveLine`
+
+The journal tracks multiple accepted quests and refreshes objective progress.
+
+## Rewards
+
+`RewardDispenser` grants XP and gold.
+
+`QuestRewardGranter` grants item rewards from `QuestDefinitionSO.RewardItems`.
+
+If the backpack cannot hold everything, `ItemGrantUtility` creates world pickups at the configured overflow point.
