@@ -1,6 +1,6 @@
 # Architecture Overview
 
-SOAP-Game is a Unity project organized around reusable scripts, Unity scenes and prefabs, ScriptableObjects, and an event-driven SOAP framework.
+SOAP-Game is a Unity project organized around reusable scripts and an event-driven SOAP (Scriptable Objects Architecture Pattern) framework.
 
 ## Major Components
 
@@ -8,8 +8,6 @@ SOAP-Game is a Unity project organized around reusable scripts, Unity scenes and
 - **Gameplay scripts:** `Assets/Game/Scripts`
 - **SOAP framework:** `Assets/SOAP`
 - **Game configuration:** `Assets/Game/SO`
-- **Project settings:** `ProjectSettings`
-- **Packages:** `Packages/manifest.json`
 
 ## Architectural Direction
 
