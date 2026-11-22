@@ -8,7 +8,7 @@ Combat scripts and assets are stored in:
 - `Assets/Game/SO/Combat/`
 - `Assets/SOAP/` collision and float handlers
 
-## Likely Responsibilities
+## Responsibilities
 
 A combat implementation may include:
 
