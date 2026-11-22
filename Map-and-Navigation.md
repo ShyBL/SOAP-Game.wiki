@@ -5,7 +5,6 @@
 - `Assets/Game/Scripts/Map/`
 - Unity AI navigation package: `com.unity.ai.navigation`
 - NavMesh project settings
-- Scene and Addressable references
 
 ## Responsibilities
 
