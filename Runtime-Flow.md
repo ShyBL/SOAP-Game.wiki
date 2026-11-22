@@ -1,23 +1,41 @@
 # Runtime Flow
 
-## Typical Systems Sequence
+## Startup
+
+`GameManager` initializes the global save and scene-loading flow:
+
+1. `SaveManager.Load()` restores general player and audio data.
+2. `AudioManager.LoadVolumeFromPlayerData()` applies the mixer settings.
+3. `SceneLoader` loads scene group `0`.
+
+Both `SceneLoader` and `AudioManager` persist across scene loads.
+
+## ScriptableObject Activation
+
+Many variables and quest assets implement Unity ScriptableObject lifecycle methods.
+
+Typical behavior:
+
+- Runtime values begin from `initialValue`.
+- Values reset according to `ValueReset`.
+- Scene-load resets remove state left by the previous full scene load.
+- Saved variable types load keyed values from the SOAP save system.
+- Lists clear or preserve their contents according to their reset mode.
+
+## Player Input
+
+The player can interact through `PlayerInteractionController`.
 
 ```text
-Player Input
+Player enters trigger
     ↓
-Interaction or Gameplay Controller
+InteractableZone registers IInteractable
     ↓
-SOAP event/channel
+Input System Interact action is performed
     ↓
-Listening system updates state on variables
+CanInteract() is checked
     ↓
-Scene, UI, data, or save state changes
+Interact() executes
+    ↓
+System state or channel event changes
 ```
-
-## System Responsibilities
-
-* Managers coordinate global application behavior.
-* Controllers translate input and scene events into actions.
-* Scriptable Objects store reusable definitions and shared values.
-* SOAP channels distribute notifications without direct controller dependencies.
-* Save systems persist serializable runtime state.
